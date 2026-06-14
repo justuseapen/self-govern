@@ -1,10 +1,7 @@
-# require 'sidekiq/web'
-# require 'sidetiq/web'
+Rails.application.routes.draw do
+  devise_for :users, controllers: { registrations: "registrations" }
 
-SelfGovern::Application.routes.draw do
-  devise_for :users, :controllers => { :registrations => "registrations" }
-
-  resources :prompts, only: [:new,:create,:show,:destroy] do
+  resources :prompts, only: [:new, :create, :show, :destroy] do
     resources :choices
     resources :comments
   end
@@ -23,5 +20,5 @@ SelfGovern::Application.routes.draw do
 
   get "pages/analytics", to: "pages#analytics", as: "analytics"
 
-  root 'pages#home'
+  root "pages#home"
 end

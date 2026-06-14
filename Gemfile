@@ -1,42 +1,24 @@
-source "http://rubygems.org"
+source "https://rubygems.org"
 
-gem "rails", "4.0.2"
-gem "pg"
-gem "sass-rails", "~> 4.0.0"
-gem "uglifier", ">= 1.3.0"
-gem "coffee-rails", "~> 4.0.0"
-gem "jquery-rails"
-gem "therubyracer"
-gem "less-rails"
-gem "twitter-bootstrap-rails"
-gem "jbuilder", "~> 1.2"
-gem "devise"
-gem "simple_form"
-gem 'acts_as_votable', '~> 0.8.0'
-gem 'rails_12factor', group: :production
-gem 'gem-open'
-gem 'sidekiq'
-gem 'sidetiq'
-gem 'chartkick'
-gem 'groupdate'
+ruby "3.3.6"
 
-group :doc do
-  gem "sdoc", require: false
-end
+gem "rails", "~> 7.1.0"
+gem "pg", "~> 1.5"
+gem "puma", "~> 6.0"
+gem "sprockets-rails"
+gem "jbuilder"
+gem "bootsnap", require: false
+
+gem "devise", "~> 4.9"
+gem "simple_form", "~> 5.3"
+gem "acts_as_votable", "~> 0.14"
+gem "chartkick"
+gem "groupdate"
 
 group :development, :test do
-  gem "pry-rails"
-  gem "better_errors"
-  gem "binding_of_caller"
-  gem "meta_request"
-  gem "rspec-rails"
-  gem "factory_girl_rails"
-  gem "shoulda-matchers"
-  gem "valid_attribute"
+  gem "rspec-rails", "~> 6.0"
+  gem "factory_bot_rails"
+  gem "shoulda-matchers", "~> 6.0"
   gem "capybara"
-  gem "quiet_assets"
-  gem "launchy"
-  gem "spring"
+  gem "debug"
 end
-
-ruby "2.0.0"

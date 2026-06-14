@@ -1,18 +1,17 @@
 <% if current_user %>
-<%= link_to "Add prompt", new_prompt_path, class: "button" %>
+  <%= link_to "Add prompt", new_prompt_path, class: "btn btn-primary mb-3" %>
 <% end %>
-<br>
-<br />
 
 <% @prompts.ordered_index_by_popularity.each do |prompt| %>
-  <% if current_user %>
-    <% if current_user.voted_for? prompt %>
-      <%= link_to "Unvote", unvote_prompt_path(prompt) %>
-    <% else %>
-      <%= link_to "Vote", vote_prompt_path(prompt) %>
+  <div class="mb-2">
+    <% if current_user %>
+      <% if current_user.voted_for? prompt %>
+        <%= link_to "Unvote", unvote_prompt_path(prompt), class: "btn btn-sm btn-outline-secondary" %>
+      <% else %>
+        <%= link_to "Vote", vote_prompt_path(prompt), class: "btn btn-sm btn-outline-primary" %>
+      <% end %>
     <% end %>
-  <% end %>
-  <%= prompt.votes.size %>
-  <%= link_to prompt.display_text, prompt_path(prompt) %><br />
+    <strong><%= prompt.votes.size %></strong>
+    <%= link_to prompt.display_text, prompt_path(prompt) %>
+  </div>
 <% end %>
-<br>

@@ -3,20 +3,19 @@ class ChoicesController < ApplicationController
 
   def index
     @choice = Choice.new
-  end  
-      
+  end
+
   def vote
     @choice = Choice.find(params[:choice_id])
     @prompt = @choice.prompt
     vote = Vote.new(voter_type: "User", voter_id: current_user.id,
                     votable_type: "Choice", votable_id: @choice.id)
     vote.save
-    #Unvote other choices...
     @prompt.choices.each do |choice|
       if choice != @choice
-        Vote.where(voter_type: "User", voter_id: current_user.id,
-          votable_type: "Choice", votable_id: choice.id).first.destroy unless Vote.where(voter_type: "User", voter_id: current_user.id,
-          votable_type: "Choice", votable_id: choice.id).blank?
+        existing = Vote.where(voter_type: "User", voter_id: current_user.id,
+                              votable_type: "Choice", votable_id: choice.id).first
+        existing&.destroy
       end
     end
     redirect_to prompt_path(@choice.prompt)
@@ -25,7 +24,7 @@ class ChoicesController < ApplicationController
   def unvote
     @choice = Choice.find(params[:choice_id])
     Vote.where(voter_type: "User", voter_id: current_user.id,
-               votable_type: "Choice", votable_id: @choice.id).first.destroy
+               votable_type: "Choice", votable_id: @choice.id).first&.destroy
     redirect_to prompt_path(@choice.prompt)
   end
 
@@ -36,16 +35,13 @@ class ChoicesController < ApplicationController
     if @choice.save
       redirect_to prompt_path(@prompt), notice: 'Choice added!'
     else
-      render template: "prompts/show", notice: 'Please enter a valid choice'
+      render template: "prompts/show", status: :unprocessable_entity
     end
   end
 
-  protected
+  private
+
   def choice_params
     params.require(:choice).permit(:text)
   end
-  def archived?
-    Prompt.find(params[:prompt_id]).archive == true
-  end
-  
 end

@@ -1,18 +1,12 @@
-class Prompt < ActiveRecord::Base
+class Prompt < ApplicationRecord
   acts_as_votable
 
-  validates_presence_of :text
+  validates :text, presence: true
 
-  has_many :choices,
-    inverse_of: :prompt,
-    dependent: :destroy
+  has_many :choices, inverse_of: :prompt, dependent: :destroy
+  has_many :comments, inverse_of: :prompt, dependent: :destroy
 
-  has_many :comments,
-    inverse_of: :prompt,
-    dependent: :destroy
-
-  belongs_to :user,
-    inverse_of: :prompts
+  belongs_to :user, inverse_of: :prompts
 
   def vote_count
     self.votes.size
@@ -41,5 +35,4 @@ class Prompt < ActiveRecord::Base
     difference = (Time.now - 2592000)
     (self.created_at < difference) && (self.votes.count == 0)
   end
-
 end

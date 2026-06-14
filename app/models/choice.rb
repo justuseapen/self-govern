@@ -1,14 +1,10 @@
-class Choice < ActiveRecord::Base
+class Choice < ApplicationRecord
   acts_as_votable
 
-  validates_presence_of :text
-  validates_presence_of :prompt_id
-  validates_presence_of :user_id
+  validates :text, presence: true
 
-  belongs_to :prompt,
-    inverse_of: :choices
-  belongs_to :user,
-    inverse_of: :choices
+  belongs_to :prompt, inverse_of: :choices
+  belongs_to :user, inverse_of: :choices
 
   def vote_count
     self.votes.size

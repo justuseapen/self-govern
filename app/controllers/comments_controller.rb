@@ -1,6 +1,5 @@
 class CommentsController < ApplicationController
   before_action :authenticate_user!, only: [:create]
-  before_action :archived?, only: [:create]
 
   def index
     @comment = Comment.new
@@ -17,15 +16,13 @@ class CommentsController < ApplicationController
     if @comment.save
       redirect_to prompt_path(@prompt), notice: 'Comment added!'
     else
-      render template: "prompts/show", notice: 'Please enter a valid comment'
+      render template: "prompts/show", status: :unprocessable_entity
     end
   end
 
-  protected
+  private
+
   def comment_params
     params.require(:comment).permit(:text)
-  end
-  def archived?
-    Prompt.find(params[:prompt_id]).archive == true
   end
 end

@@ -1,10 +1,6 @@
-class Comment < ActiveRecord::Base
-  validates_presence_of :text
-  validates_presence_of :prompt_id
-  validates_presence_of :user_id
+class Comment < ApplicationRecord
+  validates :text, presence: true
 
-  belongs_to :prompt,
-    inverse_of: :choices
-  belongs_to :user,
-    inverse_of: :choices
+  belongs_to :prompt, inverse_of: :comments
+  belongs_to :user, inverse_of: :comments
 end

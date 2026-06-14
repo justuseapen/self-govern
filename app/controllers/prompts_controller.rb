@@ -1,6 +1,6 @@
 class PromptsController < ApplicationController
-  before_filter :curator?, only: [:destroy]
-  before_filter :archived?, only:[:vote,:unvote]
+  before_action :curator?, only: [:destroy]
+  before_action :archived?, only: [:vote, :unvote]
 
   def new
     @prompt = Prompt.new
@@ -12,13 +12,13 @@ class PromptsController < ApplicationController
     if @prompt.save
       redirect_to root_path, notice: 'Your prompt was successfully added'
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
   def show
     @prompt = Prompt.find(params[:id])
-    @choices = (@prompt.choices.sort_by!{|choice|Vote.where("votable_type = 'Choice' AND votable_id = #{choice.id}").size}).reverse!
+    @choices = @prompt.choices.sort_by { |choice| Vote.where(votable_type: 'Choice', votable_id: choice.id).size }.reverse
     @choice = Choice.new
     @comments = @prompt.comments
     @comment = Comment.new
@@ -28,9 +28,9 @@ class PromptsController < ApplicationController
     @prompt = Prompt.find(params[:prompt_id])
     @prompt.make_archive
     if @prompt.save
-      redirect_to prompt_path(@prompt), notice:"The prompt was successfully archived"
+      redirect_to prompt_path(@prompt), notice: "The prompt was successfully archived"
     else
-      redirect_to prompt_path(@prompt), notice:"The prompt couldn't be archived! Please try again!"
+      redirect_to prompt_path(@prompt), notice: "The prompt couldn't be archived! Please try again!"
     end
   end
 
@@ -38,15 +38,15 @@ class PromptsController < ApplicationController
     @prompt = Prompt.find(params[:prompt_id])
     @prompt.make_to_do
     if @prompt.save
-      redirect_to prompt_path(@prompt), notice:"The prompt was successfully archived"
+      redirect_to prompt_path(@prompt), notice: "The prompt was successfully added to the to-do list"
     else
-      redirect_to prompt_path(@prompt), notice:"The prompt couldn't be archived! Please try again!"
+      redirect_to prompt_path(@prompt), notice: "The prompt couldn't be added! Please try again!"
     end
   end
 
   def destroy
     Prompt.find(params[:id]).destroy
-    redirect_to root_path, notice:"The prompt was successfully deleted"
+    redirect_to root_path, notice: "The prompt was successfully deleted"
   end
 
   def vote
@@ -64,11 +64,13 @@ class PromptsController < ApplicationController
   private
 
   def prompt_params
-    params.require(:prompt).permit(:text,:immutable)
+    params.require(:prompt).permit(:text, :immutable)
   end
+
   def curator?
     current_user.curator?
   end
+
   def archived?
     Prompt.find(params[:prompt_id]).archive == true
   end

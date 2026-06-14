@@ -1,17 +1,17 @@
 class PagesController < ApplicationController
   def home
-    @prompts = Prompt.where("not archive and not to_do")
+    @prompts = Prompt.where(archive: false, to_do: false)
   end
 
   def archives_index
-    @prompts = Prompt.where("archive and not to_do")
+    @prompts = Prompt.where(archive: true, to_do: false)
   end
 
   def to_do_index
-    @prompts = Prompt.all.where("to_do and not archive")
+    @prompts = Prompt.where(to_do: true, archive: false)
   end
 
   def analytics
-    @count = User.select { |user| user.confirmed? }.count
+    @count = User.where.not(confirmed_at: nil).count
   end
 end
